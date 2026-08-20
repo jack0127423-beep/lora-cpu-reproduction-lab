@@ -1,0 +1,18 @@
+LoRA CPU Reproduction Lab — verified full run
+Date: 2026-08-20
+Seed: 42
+Task: standard MNIST to fixed 30-degree rotated MNIST
+Pretrain: 12,000 examples, 3 epochs
+Adapt: 5,000 examples, 3 epochs
+Test: 3,000 examples
+
+head_only      accuracy=0.7423 trainable=650
+full_finetune  accuracy=0.8913 trainable=109,386
+lora_r1        accuracy=0.6947 trainable=1,104
+lora_r2        accuracy=0.7373 trainable=2,208
+lora_r4        accuracy=0.7840 trainable=4,416
+lora_r8        accuracy=0.8177 trainable=8,832
+lora_r16       accuracy=0.8547 trainable=17,664
+
+All unit tests passed. Maximum merge error: 3.8147e-06.
+Canonical machine-readable values: results/metrics.json

@@ -1,0 +1,24 @@
+name: Reproduction bug
+description: Report a failure or a result outside the documented tolerance.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: Include the exact command and complete error or metric difference.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Windows/Linux, Python version, PyTorch version, CPU
+    validations:
+      required: true
+  - type: input
+    id: seed
+    attributes:
+      label: Seed
+      placeholder: "42"

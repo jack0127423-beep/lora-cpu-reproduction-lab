@@ -1,0 +1,153 @@
+{
+  "experiment": "LoRA adaptation from standard to 30-degree rotated MNIST",
+  "mode": "full",
+  "config": {
+    "width": 128,
+    "pretrain_samples": 12000,
+    "adapt_samples": 5000,
+    "test_samples": 3000,
+    "pretrain_epochs": 3,
+    "adapt_epochs": 3,
+    "batch_size": 128,
+    "ranks": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "rotation_degrees": 30,
+    "seed": 42
+  },
+  "environment": {
+    "python": "3.12.13",
+    "pytorch": "2.13.0+cpu",
+    "torchvision": "0.28.0+cpu",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "device": "cpu"
+  },
+  "base": {
+    "rotated_accuracy_before_adaptation": 0.5746666666666667,
+    "pretraining_seconds": 3.8242724000001544,
+    "pretraining_losses": [
+      0.6196079202890397,
+      0.24140822009245555,
+      0.17490276137987773
+    ]
+  },
+  "methods": [
+    {
+      "method": "head_only",
+      "rank": null,
+      "accuracy": 0.7423333333333333,
+      "loss": 0.7935695660909017,
+      "trainable_parameters": 650,
+      "trainable_percent": 0.594225952132814,
+      "checkpoint_kib": 4.2861328125,
+      "training_seconds": 1.7979953999997633,
+      "merge_max_abs_error": null,
+      "losses": [
+        0.9368899171829224,
+        0.7342972141265869,
+        0.6399042691230774
+      ]
+    },
+    {
+      "method": "full_finetune",
+      "rank": null,
+      "accuracy": 0.8913333333333333,
+      "loss": 0.32745894050598146,
+      "trainable_parameters": 109386,
+      "trainable_percent": 100.0,
+      "checkpoint_kib": 429.7705078125,
+      "training_seconds": 1.8917498999999225,
+      "merge_max_abs_error": null,
+      "losses": [
+        0.5621945830106735,
+        0.28656412986516955,
+        0.2175273698568344
+      ]
+    },
+    {
+      "method": "lora_r1",
+      "rank": 1,
+      "accuracy": 0.6946666666666667,
+      "loss": 0.975471799214681,
+      "trainable_parameters": 1104,
+      "trainable_percent": 0.9991854466467553,
+      "checkpoint_kib": 6.4658203125,
+      "training_seconds": 1.8742998000002444,
+      "merge_max_abs_error": 3.814697265625e-06,
+      "losses": [
+        1.0952762379646301,
+        0.9084654876708984,
+        0.7698045150756836
+      ]
+    },
+    {
+      "method": "lora_r2",
+      "rank": 2,
+      "accuracy": 0.7373333333333333,
+      "loss": 0.8452574348449707,
+      "trainable_parameters": 2208,
+      "trainable_percent": 1.9786010000537664,
+      "checkpoint_kib": 10.7783203125,
+      "training_seconds": 1.8758922000001803,
+      "merge_max_abs_error": 3.1888484954833984e-06,
+      "losses": [
+        1.0614335460662843,
+        0.8086706166267394,
+        0.6649695417404174
+      ]
+    },
+    {
+      "method": "lora_r4",
+      "rank": 4,
+      "accuracy": 0.784,
+      "loss": 0.6730014533996582,
+      "trainable_parameters": 4416,
+      "trainable_percent": 3.8804238941319134,
+      "checkpoint_kib": 19.4033203125,
+      "training_seconds": 1.8984139999997751,
+      "merge_max_abs_error": 2.7418136596679688e-06,
+      "losses": [
+        1.0121499831199645,
+        0.7053206290245057,
+        0.5452839816570282
+      ]
+    },
+    {
+      "method": "lora_r8",
+      "rank": 8,
+      "accuracy": 0.8176666666666667,
+      "loss": 0.5504213333129883,
+      "trainable_parameters": 8832,
+      "trainable_percent": 7.470943511140436,
+      "checkpoint_kib": 36.6533203125,
+      "training_seconds": 1.8955528000001323,
+      "merge_max_abs_error": 2.86102294921875e-06,
+      "losses": [
+        0.9578350994110107,
+        0.6039011890411377,
+        0.4510194718122482
+      ]
+    },
+    {
+      "method": "lora_r16",
+      "rank": 16,
+      "accuracy": 0.8546666666666667,
+      "loss": 0.44828886159261067,
+      "trainable_parameters": 17664,
+      "trainable_percent": 13.90318772136954,
+      "checkpoint_kib": 71.1533203125,
+      "training_seconds": 1.923012899999776,
+      "merge_max_abs_error": 3.814697265625e-06,
+      "losses": [
+        0.8835537036180496,
+        0.49757383027076724,
+        0.3612810077667236
+      ]
+    }
+  ],
+  "best_lora": "lora_r16"
+}

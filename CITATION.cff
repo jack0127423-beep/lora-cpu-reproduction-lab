@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If this reproduction helped your work, please cite the repository and the original LoRA paper."
+title: "LoRA CPU Reproduction Lab"
+type: software
+authors:
+  - name: jack0127423-beep
+repository-code: "https://github.com/jack0127423-beep/lora-cpu-reproduction-lab"
+url: "https://github.com/jack0127423-beep/lora-cpu-reproduction-lab"
+version: 1.0.0
+date-released: 2026-08-20
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "LoRA: Low-Rank Adaptation of Large Language Models"
+  authors:
+    - family-names: Hu
+      given-names: Edward J.
+    - family-names: Shen
+      given-names: Yelong
+    - family-names: Wallis
+      given-names: Phillip
+  year: 2022
+  conference:
+    name: International Conference on Learning Representations
+  url: "https://openreview.net/forum?id=nZeVKeeFYf9"
